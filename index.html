@@ -1,21 +1,54 @@
 <!DOCTYPE html>
-<html>
+<html lang="vi">
 <head>
 <meta charset="UTF-8">
-<title>Flashcard</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Flashcard Chinese</title>
+
+<style>
+body {
+  font-family: Arial, sans-serif;
+  text-align: center;
+  background: #f5f5f5;
+}
+
+h2 { margin-top: 20px; }
+
+input, button {
+  margin: 5px;
+  padding: 10px;
+}
+
+.card {
+  width: 300px;
+  height: 300px;
+  margin: 30px auto;
+  border: 2px solid #333;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: white;
+  font-size: 60px;
+}
+.card img {
+  max-width: 100%;
+  max-height: 100%;
+}
+</style>
 </head>
 
-<body style="text-align:center;font-family:sans-serif;">
+<body>
 
-<h2>Flashcard OK</h2>
+<h2>Flashcard Chinese</h2>
 
-<input type="file" id="upload"><br><br>
-<input type="text" id="text" placeholder="Nhập chữ Hán"><br><br>
+<input type="file" id="upload"><br>
+<input type="text" id="text" placeholder="Nhập chữ Hán"><br>
 
 <button id="btn">Tạo thẻ</button>
 
-<div id="card">
-  <img id="img" style="max-width:100%;max-height:100%;">
+<div class="card" id="card">
+  <img id="img">
 </div>
 
 <script>
@@ -34,6 +67,8 @@ upload.onchange = function(e){
   const file = e.target.files[0];
   if(file){
     img.src = URL.createObjectURL(file);
+    img.style.display = "block";
+    card.textContent = "";
   }
 };
 
@@ -41,7 +76,7 @@ upload.onchange = function(e){
 btn.onclick = function(){
   const val = input.value.trim();
 
- if(!upload.files.length){{
+  if(!upload.files.length){
     alert("Chưa chọn ảnh");
     return;
   }
@@ -58,7 +93,8 @@ btn.onclick = function(){
 card.onclick = function(){
   if(!current) return;
 
- card.innerHTML = current;;
+  img.style.display = "none";
+  card.textContent = current;
 
   const msg = new SpeechSynthesisUtterance(current);
   msg.lang = "zh-CN";
