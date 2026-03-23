@@ -18,18 +18,32 @@
 </div>
 
 <script>
+(function(){
+
 let current = "";
 
-document.getElementById("upload").onchange = function(e){
+const upload = document.getElementById("upload");
+const img = document.getElementById("img");
+const btn = document.getElementById("btn");
+const card = document.getElementById("card");
+const input = document.getElementById("text");
+
+// upload ảnh
+upload.onchange = function(e){
   const file = e.target.files[0];
   if(file){
-    document.getElementById("card").innerHTML =
-      "<img src='" + URL.createObjectURL(file) + "' width='100%'>";
+    img.src = URL.createObjectURL(file);
   }
 };
 
-document.getElementById("btn").onclick = function(){
-  const val = document.getElementById("text").value.trim();
+// tạo thẻ
+btn.onclick = function(){
+  const val = input.value.trim();
+
+  if(!img.src){
+    alert("Chưa chọn ảnh");
+    return;
+  }
 
   if(!val){
     alert("Nhập chữ Hán");
@@ -39,7 +53,8 @@ document.getElementById("btn").onclick = function(){
   current = val;
 };
 
-document.getElementById("card").onclick = function(){
+// click card
+card.onclick = function(){
   if(!current) return;
 
   this.innerHTML = current;
@@ -50,6 +65,8 @@ document.getElementById("card").onclick = function(){
   speechSynthesis.cancel();
   speechSynthesis.speak(msg);
 };
+
+})();
 </script>
 
 </body>
