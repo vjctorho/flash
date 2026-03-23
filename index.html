@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Flashcard</title>
+</head>
+
+<body style="text-align:center;font-family:sans-serif;">
+
+<h2>Flashcard OK</h2>
+
+<input type="file" id="upload"><br><br>
+<input type="text" id="text" placeholder="Nhập chữ Hán"><br><br>
+
+<button id="btn">Tạo thẻ</button>
+
+<div id="card" style="width:300px;height:300px;margin:20px auto;border:1px solid black;display:flex;align-items:center;justify-content:center;font-size:50px;">
+</div>
+
+<script>
+let current = "";
+
+document.getElementById("upload").onchange = function(e){
+  const file = e.target.files[0];
+  if(file){
+    document.getElementById("card").innerHTML =
+      "<img src='" + URL.createObjectURL(file) + "' width='100%'>";
+  }
+};
+
+document.getElementById("btn").onclick = function(){
+  const val = document.getElementById("text").value.trim();
+
+  if(!val){
+    alert("Nhập chữ Hán");
+    return;
+  }
+
+  current = val;
+};
+
+document.getElementById("card").onclick = function(){
+  if(!current) return;
+
+  this.innerHTML = current;
+
+  const msg = new SpeechSynthesisUtterance(current);
+  msg.lang = "zh-CN";
+
+  speechSynthesis.cancel();
+  speechSynthesis.speak(msg);
+};
+</script>
+
+</body>
+</html>
