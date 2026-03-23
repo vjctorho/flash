@@ -14,7 +14,7 @@
 
 <button id="btn">Tạo thẻ</button>
 
-<div id="card" style="width:300px;height:300px;margin:20px auto;border:1px solid black;display:flex;align-items:center;justify-content:center;">
+<div id="card">
   <img id="img" style="max-width:100%;max-height:100%;">
 </div>
 
@@ -41,7 +41,7 @@ upload.onchange = function(e){
 btn.onclick = function(){
   const val = input.value.trim();
 
-  if(!img.src){
+ if(!upload.files.length){{
     alert("Chưa chọn ảnh");
     return;
   }
@@ -58,7 +58,7 @@ btn.onclick = function(){
 card.onclick = function(){
   if(!current) return;
 
-  this.innerHTML = current;
+ card.innerHTML = current;;
 
   const msg = new SpeechSynthesisUtterance(current);
   msg.lang = "zh-CN";
